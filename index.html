@@ -56,20 +56,18 @@
       font-family: 'Montserrat', sans-serif;
     }
 
-    /* Spinning Gold Mandala at Top */
+    /* Centered Static Gold Mandala at Top */
     #coverPage .mandala-spinner {
       position: absolute;
       top: -260px;
       left: 50%;
       width: 520px;
       height: 520px;
-      margin-left: -260px;
+      transform: translateX(-50%);
       background: url('assets/mandala.png') center / contain no-repeat;
       pointer-events: none;
       z-index: 1;
-      transform-origin: 50% 50%;
-      animation: spinMandala 60s linear infinite;
-      will-change: transform;
+      animation: none;
     }
 
     /* Override global h1 gold shimmer for cover page */
@@ -129,18 +127,12 @@
       to   { opacity: 0; visibility: hidden; }
     }
 
-    @keyframes spinMandala {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-
     @keyframes peraheraScroll {
       0%   { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #coverPage .mandala-spinner,
       #coverPage .perahera-track {
         animation: none;
       }
@@ -348,7 +340,7 @@
         top: -190px;
         width: 380px;
         height: 380px;
-        margin-left: -190px;
+        transform: translateX(-50%);
       }
     }
   </style>
@@ -364,7 +356,7 @@
   <!-- Cover / Welcome Screen -->
   <div id="welcomeScreen">
     <section id="coverPage">
-      <!-- Spinning Mandala -->
+      <!-- Centered Static Mandala -->
       <div class="mandala-spinner" aria-hidden="true"></div>
 
       <div style="position: relative; z-index: 3; max-width: 420px;">
