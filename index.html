@@ -56,6 +56,22 @@
       font-family: 'Montserrat', sans-serif;
     }
 
+    /* Spinning Gold Mandala at Top */
+    #coverPage .mandala-spinner {
+      position: absolute;
+      top: -260px;
+      left: 50%;
+      width: 520px;
+      height: 520px;
+      margin-left: -260px;
+      background: url('assets/mandala.png') center / contain no-repeat;
+      pointer-events: none;
+      z-index: 1;
+      transform-origin: 50% 50%;
+      animation: spinMandala 60s linear infinite;
+      will-change: transform;
+    }
+
     /* Override global h1 gold shimmer for cover page */
     #coverPage h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -121,6 +137,13 @@
     @keyframes peraheraScroll {
       0%   { transform: translateX(0); }
       100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #coverPage .mandala-spinner,
+      #coverPage .perahera-track {
+        animation: none;
+      }
     }
 
     /* --- MAIN INVITATION STYLES --- */
@@ -321,6 +344,12 @@
       h2       { font-size: 1.2rem; }
       .details { font-size: 1rem; }
       .btn     { padding: 12px 25px; font-size: 14px; }
+      #coverPage .mandala-spinner {
+        top: -190px;
+        width: 380px;
+        height: 380px;
+        margin-left: -190px;
+      }
     }
   </style>
 </head>
@@ -335,6 +364,9 @@
   <!-- Cover / Welcome Screen -->
   <div id="welcomeScreen">
     <section id="coverPage">
+      <!-- Spinning Mandala -->
+      <div class="mandala-spinner" aria-hidden="true"></div>
+
       <div style="position: relative; z-index: 3; max-width: 420px;">
         <p style="font-size: 11px; letter-spacing: 4px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 14px;">
           The Wedding Of
