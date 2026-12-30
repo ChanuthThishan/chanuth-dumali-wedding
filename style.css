@@ -21,15 +21,29 @@ body {
 /* -------------------------
    HERO / COVER SECTION (wedding-background.jpg)
 --------------------------*/
+#coverPage,
 .hero {
   position: relative;
-  min-height: 100vh;
-  background: url("assets/wedding-background.jpg") center / cover no-repeat;
+  width: 100%;
+  max-width: 480px;        /* Desktop එකේ මැද card එකක් විදියට */
+  height: 100dvh;           /* Mobile address bar එකත් එක්ක fit වෙන්න */
+  min-height: 100dvh;
+  margin: 0 auto;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
+  text-align: center;
+  padding: 135px 20px 105px; /* උඩ mandala + යට perahera වලට ඉඩ */
+  background: url('assets/wedding-background.jpg') center / 100% 100% no-repeat;
   overflow: hidden;
-  animation: fadeIn 1.4s ease-in-out;
+}
+
+#welcomeScreen {
+  background: #f7f1e6; /* Card එක වටේ cream silk fill */
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .overlay {
