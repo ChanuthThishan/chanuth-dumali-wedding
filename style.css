@@ -19,44 +19,33 @@ body {
 }
 
 /* -------------------------
-   HERO / COVER SECTION (bg-base.jpg + centered static mandala.png)
+   HERO / COVER SECTION (wedding-background.jpg)
 --------------------------*/
 .hero {
   position: relative;
   min-height: 100vh;
-  background: url("assets/bg-base.jpg") center bottom / 100% 100% no-repeat;
+  background: url("assets/wedding-background.jpg") center / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  animation: fadeIn 1.4s ease-in-out;
 }
 
-/* මල bg-base එකට උඩින්, text එකට යටින් */
-.hero .mandala-static {
-  position: absolute;
-  top: -190px;
-  left: 50%;
-  width: 460px;
-  height: 460px;
-  transform: translateX(-50%);
-  background: url("assets/mandala.png") center / contain no-repeat;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Overlay transparent කරන්න - නැත්නම් cream sheet එකකින් මලයි perahera එකයි වැහෙනවා */
 .overlay {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   background: transparent;
   color: #2f2a26;
   width: 100%;
   min-height: 100vh;
-  padding: 56px 24px 130px;
+  padding: 120px 24px 130px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  text-align: center;
+  text-shadow: 0 1px 12px rgba(255, 251, 245, 0.95);
 }
 
 .save-date {
@@ -73,12 +62,7 @@ body {
   margin: 16px 0;
   color: #8b3030;
   letter-spacing: 2px;
-  animation: softGlow 2.8s ease-in-out infinite alternate;
-}
-
-@keyframes softGlow {
-  from { text-shadow: 0 0 8px rgba(197, 168, 88, 0.25); }
-  to   { text-shadow: 0 0 18px rgba(197, 168, 88, 0.55); }
+  text-shadow: 0 1px 10px rgba(255, 251, 245, 0.9);
 }
 
 .subtitle {
@@ -268,12 +252,6 @@ button:hover {
 @media (max-width: 768px) {
   .hero {
     background-size: 100% 100%;
-  }
-
-  .hero .mandala-static {
-    top: -165px;
-    width: 340px;
-    height: 340px;
   }
 
   .hero h1 {
