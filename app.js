@@ -1,77 +1,85 @@
+
 import { saveRSVP } from "./firebase.js";
 
-/* ---------------------------
-   COUNTDOWN TIMER
-----------------------------*/
-
+/* Wedding countdown */
 const weddingDate = new Date("May 13, 2027 08:30:00").getTime();
-
 const timer = document.getElementById("timer");
 
 function updateCountdown() {
-  const now = new Date().getTime();
-  const distance = weddingDate - now;
+  if (!timer) return;
+  const distance = weddingDate - Date.now();
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  if (distance <= 0) {
+    timer.innerHTML = '<p class="body-copy">Today is the special day! ❤️</p>';
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor((distance % 86400000) / 3600000);
+  const minutes = Math.floor((distance % 3600000) / 60000);
+  const seconds = Math.floor((distance % 60000) / 1000);
 
   timer.innerHTML = `
-
-<div class="time-box">
-${days}<br>Days
-</div>
-
-<div class="time-box">
-${hours}<br>Hours
-</div>
-
-<div class="time-box">
-${minutes}<br>Minutes
-</div>
-
-<div class="time-box">
-${seconds}<br>Seconds
-</div>
-`;
-
+    <div class="time-box"><strong>${days}</strong><span>Days</span></div>
+    <div class="time-box"><strong>${hours}</strong><span>Hours</span></div>
+    <div class="time-box"><strong>${minutes}</strong><span>Minutes</span></div>
+    <div class="time-box"><strong>${seconds}</strong><span>Seconds</span></div>
+  `;
 }
-
-setInterval(updateCountdown, 1000);
 updateCountdown();
+setInterval(updateCountdown, 1000);
 
-
-/* ---------------------------
-   RSVP FORM SUBMIT
-----------------------------*/
-
+/* RSVP submission */
 const form = document.getElementById("rsvpForm");
 const successMessage = document.getElementById("successMessage");
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+if (form) {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submitButton = form.querySelector('button[type="submit"]');
+    const data = {
+      name: document.getElementById("name").value.trim(),
+      attendance: document.getElementById("attendance").value,
+      guestCount: document.getElementById("guestCount").value,
+      message: document.getElementById("message").value.trim(),
+      createdAt: new Date().toISOString()
+    };
 
-  const name = document.getElementById("name").value;
-  const attendance = document.getElementById("attendance").value;
-  const guestCount = document.getElementById("guestCount").value;
-  const message = document.getElementById("message").value;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+    }
+    if (successMessage) successMessage.textContent = "";
 
-  const data = {
-    name,
-    attendance,
-    guestCount,
-    message,
-    createdAt: new Date().toISOString()
-  };
+    try {
+      const result = await saveRSVP(data);
+      if (result) {
+        if (successMessage) {
+          successMessage.textContent =
+            "Thank you! Your RSVP has been received. We look forward to celebrating with you. ❤️";
+        }
+        form.reset();
+      } else if (successMessage) {
+        successMessage.textContent = "Something went wrong. Please try again.";
+      }
+    } catch (error) {
+      console.error("RSVP submission failed:", error);
+      if (successMessage) successMessage.textContent =
+        "Unable to submit your RSVP right now. Please try again.";
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit RSVP ♥";
+      }
+    }
+  });
+}
 
-  const result = await saveRSVP(data);
-
-  if (result) {
-    successMessage.innerHTML =
-"💍 Thank you! Your RSVP has been received.<br>We look forward to celebrating with you ❤️";
-    form.reset();
-  } else {
-    successMessage.innerHTML = "❌ Something went wrong. Try again.";
+/* Hide loading screen */
+window.addEventListener("load", () => {
+  const loader = document.getElementById("loader");
+  if (loader) {
+    window.setTimeout(() => loader.classList.add("hidden"), 900);
+    window.setTimeout(() => loader.remove(), 1700);
   }
 });
