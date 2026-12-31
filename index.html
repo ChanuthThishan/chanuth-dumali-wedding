@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="Join us in celebrating our special day.">
 
   <style>
-- {
+    * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -183,10 +183,10 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start !important;
+      justify-content: flex-end;
       align-items: center;
       text-align: center;
-      padding: clamp(95px, 17dvh, 145px) 20px 36px !important;
+      padding: 40px 20px clamp(68px, 13dvh, 118px);
       overflow: hidden;
       background: #f7f1e6;
       font-family: 'Montserrat', sans-serif;
@@ -673,18 +673,18 @@
     <section id="coverPage">
       <img src="assets/wedding-background.jpg" alt="" class="bg-full-fit">
 
-      <div style="width: 100%; max-width: 390px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; text-shadow: 0 1px 12px rgba(255, 251, 245, 0.95);">
-        <p style="font-size: 11px; letter-spacing: 4px; color: #9e8a4f; text-transform: uppercase; margin: 0 0 12px; width: 100%; text-align: center;">
+      <div style="max-width: 390px; text-shadow: 0 1px 12px rgba(255, 251, 245, 0.95);">
+        <p style="font-size: 11px; letter-spacing: 4px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 12px;">
           The Wedding Of
         </p>
 
         <div class="card-divider">◆</div>
 
-        <h1 style="width: 100%; text-align: center;">
+        <h1>
           Dumali <span class="ampersand">&amp;</span> Chanuth
         </h1>
 
-        <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; color: #3a322d; margin: 0 0 24px; width: 100%; text-align: center;">
+        <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; color: #3a322d; margin-bottom: 24px;">
           Thursday, 13<sup>th</sup> May 2027
         </p>
 
@@ -700,15 +700,11 @@
           letter-spacing: 2px;
           text-transform: uppercase;
           cursor: pointer;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          margin: 0 auto;
         ">
           ✉ Open Invitation
         </button>
 
-        <div id="guestBox" style="margin-top: 22px; display: none; width: 100%; text-align: center;">
+        <div id="guestBox" style="margin-top: 22px; display: none;">
           <p style="font-size: 10px; letter-spacing: 3px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 4px;">Dear</p>
           <p id="guestName" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; font-weight: 600; letter-spacing: 2px; color: #2f2a26; text-transform: uppercase;"></p>
         </div>
