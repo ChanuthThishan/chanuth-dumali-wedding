@@ -224,7 +224,8 @@
     }
 
     .fadeOut {
-      animation: fadeOut 1s forwards;
+      animation: fadeOut 0.8s forwards;
+      pointer-events: none;
     }
 
     @keyframes fadeOut {
@@ -398,22 +399,26 @@
       margin-bottom: 8px;
     }
 
+    /* Animation-like blended video integration */
     .card-video-wrap {
       width: 100%;
-      max-width: 310px;
-      margin: 10px auto 12px;
-      border-radius: 16px;
+      max-width: 300px;
+      margin: 6px auto 10px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       overflow: hidden;
-      border: 1px solid rgba(166, 141, 67, 0.55);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-      background: rgba(255, 251, 245, 0.85);
+      -webkit-mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 68%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 68%, transparent 100%);
     }
 
     .card-video-wrap video {
       display: block;
       width: 100%;
-      max-height: 210px;
-      object-fit: cover;
+      height: auto;
+      background: transparent;
+      mix-blend-mode: multiply;
+      pointer-events: none;
     }
 
     .card-couple-img {
@@ -751,8 +756,7 @@
                loop
                playsinline
                webkit-playsinline
-               preload="auto"
-               controls></video>
+               preload="auto"></video>
       </div>
 
       <p style="font-size: 11px; color: #5c534c; line-height: 1.6;">
@@ -880,6 +884,7 @@
       if (!vid) return;
       vid.muted = true;
       vid.playsInline = true;
+      vid.load();
       const p = vid.play();
       if (p && typeof p.catch === "function") {
         p.catch(() => {});
@@ -892,11 +897,11 @@
         welcome.classList.add("fadeOut");
         setTimeout(() => {
           welcome.style.display = "none";
-        }, 950);
+        }, 820);
       }
 
       playInviteVideo();
-      setTimeout(playInviteVideo, 350);
+      setTimeout(playInviteVideo, 400);
 
       const music = document.getElementById("bgMusic");
       const btn = document.getElementById("musicBtn");
