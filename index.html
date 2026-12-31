@@ -183,10 +183,10 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: center;
       text-align: center;
-      padding: clamp(64px, 12dvh, 110px) 20px clamp(56px, 10dvh, 92px);
+      padding: 40px 20px clamp(68px, 13dvh, 118px);
       overflow: hidden;
       background: #f7f1e6;
       font-family: 'Montserrat', sans-serif;
@@ -397,6 +397,28 @@
       font-weight: 600;
       color: #3a322d;
       margin-bottom: 8px;
+    }
+
+    .card-video-wrap {
+      width: 100%;
+      max-width: 300px;
+      margin: 8px auto 10px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000 78%, transparent 100%);
+      mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000 78%, transparent 100%);
+    }
+
+    .card-video-wrap video {
+      display: block;
+      width: 100%;
+      max-height: 185px;
+      object-fit: cover;
+      background: transparent;
+      mix-blend-mode: normal;
+      pointer-events: none;
     }
 
     .card-couple-img {
@@ -726,6 +748,17 @@
 
       <div class="card-date-text">Thursday, 13<sup>th</sup> May 2027</div>
 
+      <div class="card-video-wrap">
+        <video id="inviteVideo"
+               src="assets/wedding-video.mp4"
+               autoplay
+               muted
+               loop
+               playsinline
+               webkit-playsinline
+               preload="auto"></video>
+      </div>
+
       <p style="font-size: 11px; color: #5c534c; line-height: 1.6;">
         ⏰ 8:30 AM · 📍 Deandra Hotel, Piliyandala
       </p>
@@ -846,6 +879,17 @@
       }, 950);
     }
 
+    function playInviteVideo() {
+      const vid = document.getElementById("inviteVideo");
+      if (!vid) return;
+      vid.muted = true;
+      vid.playsInline = true;
+      const p = vid.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    }
+
     function openInvitation() {
       const welcome = document.getElementById("welcomeScreen");
       if (welcome) {
@@ -854,6 +898,9 @@
           welcome.style.display = "none";
         }, 820);
       }
+
+      playInviteVideo();
+      setTimeout(playInviteVideo, 350);
 
       const music = document.getElementById("bgMusic");
       const btn = document.getElementById("musicBtn");
