@@ -190,10 +190,10 @@ body {
   color: #2f2a26;
   width: 100%;
   height: 100%;
-  padding: clamp(54px, 9svh, 90px) 18px calc(env(safe-area-inset-bottom) + 28px);
+  padding: clamp(36px, 6svh, 64px) 18px calc(env(safe-area-inset-bottom) + 48px);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: flex-end;
   align-items: center;
   text-align: center;
   text-shadow: 0 1px 12px rgba(255, 251, 245, 0.95);
@@ -518,7 +518,8 @@ section h2 {
 .card-video-wrap video {
   display: block;
   width: 100%;
-  height: auto;
+  max-height: 185px;
+  object-fit: cover;
   background: transparent;
   mix-blend-mode: normal;
   pointer-events: none;
@@ -536,7 +537,7 @@ section h2 {
   }
 
   .overlay {
-    padding: clamp(46px, 8svh, 80px) 16px calc(env(safe-area-inset-bottom) + 24px);
+    padding: clamp(32px, 6svh, 56px) 16px calc(env(safe-area-inset-bottom) + 40px);
   }
 
   .hero h1 {
