@@ -15,8 +15,12 @@ html {
 }
 
 body {
-  background: #0b0b0b;
-  color: #fff;
+  background-color: #f7f1e6;
+  background-image: url('assets/wedding-background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #2f2a26;
   max-width: 100%;
   overflow-x: hidden;
 }
@@ -159,15 +163,15 @@ body {
    SECTIONS
 --------------------------*/
 section {
-  padding: 80px 20px;
+  padding: 64px 16px;
   text-align: center;
 }
 
 section h2 {
-  font-size: 36px;
-  color: gold;
-  margin-bottom: 20px;
-  font-family: 'Cinzel', serif;
+  font-size: 32px;
+  color: #7d2929;
+  margin-bottom: 16px;
+  font-family: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
 }
 
 /* -------------------------
@@ -175,40 +179,47 @@ section h2 {
 --------------------------*/
 #details p {
   margin: 10px 0;
-  font-size: 18px;
-  color: #ccc;
+  font-size: 16px;
+  color: #4a423c;
 }
 
 #details a {
   display: inline-block;
   margin-top: 20px;
-  color: gold;
+  color: #5c2020;
   text-decoration: none;
-  border: 1px solid gold;
+  border: 1px solid #8b3030;
   padding: 10px 20px;
+  border-radius: 999px;
 }
 
 /* -------------------------
    COUNTDOWN
 --------------------------*/
 .countdown {
-  background: #111;
+  background: rgba(255, 251, 245, 0.85);
+  border: 1px solid rgba(197, 168, 88, 0.65);
+  border-radius: 12px;
+  color: #5c2020;
 }
 
 #timer {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
   margin-top: 20px;
 }
 
 #timer div {
-  padding: 20px;
-  border: 1px solid gold;
-  min-width: 100px;
-  color: gold;
-  font-size: 20px;
+  padding: 16px 20px;
+  border: 1px solid rgba(166, 141, 67, 0.6);
+  border-radius: 12px;
+  background: rgba(246, 240, 227, 0.92);
+  min-width: 96px;
+  color: #7d2929;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 /* -------------------------
@@ -220,6 +231,9 @@ section h2 {
   padding: 64px 16px 96px;
   overflow: hidden;
   background-color: #f7f1e6;
+  background-image: url('assets/wedding-background.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
 .rsvp-section .bg-under {
@@ -310,7 +324,7 @@ section h2 {
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 15px gold;
+  box-shadow: 0 0 15px rgba(166, 141, 67, 0.5);
 }
 
 #loader {
@@ -318,8 +332,8 @@ section h2 {
   inset: 0;
   width: 100%;
   height: 100%;
-  background: black;
-  color: gold;
+  background: #f7f1e6;
+  color: #7d2929;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -339,6 +353,9 @@ section h2 {
   align-items: center;
   overflow: hidden;
   background-color: #f7f1e6;
+  background-image: url('assets/wedding-background.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
 .invite-hero .bg-under {
