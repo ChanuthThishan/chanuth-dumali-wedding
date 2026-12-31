@@ -175,7 +175,7 @@ body {
   justify-content: flex-start;
   align-items: center;
   text-align: center;
-  padding: clamp(78px, 14svh, 128px) 20px 36px;
+  padding: clamp(54px, 10svh, 96px) 20px 36px;
   background-image: url('assets/wedding-background.jpg');
   background-position: center bottom;
   background-size: cover;
@@ -183,6 +183,11 @@ body {
   overflow: hidden;
 }
 
+#coverPage > div:not(.bg-full-fit) {
+  margin-top: 0 !important;
+  margin-bottom: auto !important;
+  transform: translateY(-22svh);
+}
 .overlay {
   position: relative;
   z-index: 2;
