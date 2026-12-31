@@ -172,10 +172,10 @@ body {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: flex-end;
   align-items: center;
   text-align: center;
-  padding-top: clamp(46px, 8svh, 82px);
+  padding: 36px 20px clamp(52px, 10svh, 96px);
   background-image: url('assets/wedding-background.jpg');
   background-position: center bottom;
   background-size: cover;
