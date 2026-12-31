@@ -186,7 +186,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: clamp(64px, 10dvh, 110px) 20px clamp(52px, 8dvh, 90px);
+      padding: clamp(95px, 16dvh, 145px) 20px clamp(75px, 12dvh, 115px);
       overflow: hidden;
       background: #f7f1e6;
       font-family: 'Montserrat', sans-serif;
@@ -212,33 +212,15 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 600;
-      font-size: clamp(2.25rem, 7.2vw, 3.2rem);
+      font-size: clamp(2.4rem, 7.5vw, 3.4rem);
       color: #8b3030;
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       text-shadow: 0 1px 10px rgba(255, 251, 245, 0.92);
       line-height: 1.15;
     }
 
     #coverPage .ampersand {
       color: #a68d43;
-    }
-
-    .cover-video-wrap {
-      width: 100%;
-      max-width: 310px;
-      margin: 0 auto 16px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(166, 141, 67, 0.55);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-      background: rgba(246, 240, 227, 0.85);
-    }
-
-    .cover-video-wrap video {
-      display: block;
-      width: 100%;
-      max-height: 195px;
-      object-fit: cover;
     }
 
     .fadeOut {
@@ -414,6 +396,24 @@
       font-weight: 600;
       color: #3a322d;
       margin-bottom: 8px;
+    }
+
+    .card-video-wrap {
+      width: 100%;
+      max-width: 310px;
+      margin: 10px auto 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(166, 141, 67, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      background: rgba(255, 251, 245, 0.85);
+    }
+
+    .card-video-wrap video {
+      display: block;
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
     }
 
     .card-couple-img {
@@ -669,7 +669,7 @@
       <img src="assets/wedding-background.jpg" alt="" class="bg-full-fit">
 
       <div style="max-width: 390px; text-shadow: 0 1px 12px rgba(255, 251, 245, 0.95);">
-        <p style="font-size: 11px; letter-spacing: 4px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 10px;">
+        <p style="font-size: 11px; letter-spacing: 4px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 12px;">
           The Wedding Of
         </p>
 
@@ -679,20 +679,9 @@
           Dumali <span class="ampersand">&amp;</span> Chanuth
         </h1>
 
-        <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; color: #3a322d; margin-bottom: 12px;">
+        <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; color: #3a322d; margin-bottom: 22px;">
           Thursday, 13<sup>th</sup> May 2027
         </p>
-
-        <div class="cover-video-wrap">
-          <video id="coverVideo"
-                 src="assets/wedding-video.mp4"
-                 playsinline
-                 webkit-playsinline
-                 muted
-                 loop
-                 preload="metadata"
-                 controls></video>
-        </div>
 
         <button type="button" id="openBtn" onclick="openInvitation()" style="
           padding: 12px 28px;
@@ -710,8 +699,8 @@
           ✉ Open Invitation
         </button>
 
-        <div id="guestBox" style="margin-top: 18px; display: none;">
-          <p style="font-size: 10px; letter-spacing: 3px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 4px;">Dear</p>
+        <div id="guestBox" style="margin-top: 28px; display: none;">
+          <p style="font-size: 10px; letter-spacing: 3px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 6px;">Dear</p>
           <p id="guestName" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; font-weight: 600; letter-spacing: 2px; color: #2f2a26; text-transform: uppercase;"></p>
         </div>
       </div>
@@ -753,6 +742,18 @@
       </div>
 
       <div class="card-date-text">Thursday, 13<sup>th</sup> May 2027</div>
+
+      <div class="card-video-wrap">
+        <video id="inviteVideo"
+               src="assets/wedding-video.mp4"
+               autoplay
+               muted
+               loop
+               playsinline
+               webkit-playsinline
+               preload="auto"
+               controls></video>
+      </div>
 
       <p style="font-size: 11px; color: #5c534c; line-height: 1.6;">
         ⏰ 8:30 AM · 📍 Deandra Hotel, Piliyandala
@@ -874,14 +875,28 @@
       }, 950);
     }
 
+    function playInviteVideo() {
+      const vid = document.getElementById("inviteVideo");
+      if (!vid) return;
+      vid.muted = true;
+      vid.playsInline = true;
+      const p = vid.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {});
+      }
+    }
+
     function openInvitation() {
       const welcome = document.getElementById("welcomeScreen");
-      if (welcome) welcome.classList.add("fadeOut");
-
-      const vid = document.getElementById("coverVideo");
-      if (vid) {
-        vid.play().catch(() => {});
+      if (welcome) {
+        welcome.classList.add("fadeOut");
+        setTimeout(() => {
+          welcome.style.display = "none";
+        }, 950);
       }
+
+      playInviteVideo();
+      setTimeout(playInviteVideo, 350);
 
       const music = document.getElementById("bgMusic");
       const btn = document.getElementById("musicBtn");
@@ -891,6 +906,18 @@
           if (btn) btn.textContent = "🔊";
         }).catch(() => {});
       }
+    }
+
+    const inviteVideoEl = document.getElementById("inviteVideo");
+    if (inviteVideoEl && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            playInviteVideo();
+          }
+        });
+      }, { threshold: 0.35 });
+      observer.observe(inviteVideoEl);
     }
   </script>
 
