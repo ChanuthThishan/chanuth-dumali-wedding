@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dumali & Chanuth Wedding Invitation</title>
+  <title>Dumali &amp; Chanuth Wedding Invitation</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <meta property="og:title" content="Chanuth & Dumali Wedding Invitation">
+  <meta property="og:title" content="Chanuth &amp; Dumali Wedding Invitation">
   <meta property="og:description" content="Together with our families, we invite you to celebrate our wedding on 13 May 2027 at Deandra Hotel, Piliyandala.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chanuththishan.github.io/chanuth-dumali-wedding/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Chanuth & Dumali Wedding Invitation">
+  <meta name="twitter:title" content="Chanuth &amp; Dumali Wedding Invitation">
   <meta name="twitter:description" content="Join us in celebrating our special day.">
 
   <style>
@@ -186,7 +186,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: clamp(95px, 16dvh, 145px) 20px clamp(75px, 12dvh, 115px);
+      padding: clamp(64px, 10dvh, 110px) 20px clamp(52px, 8dvh, 90px);
       overflow: hidden;
       background: #f7f1e6;
       font-family: 'Montserrat', sans-serif;
@@ -212,15 +212,33 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 600;
-      font-size: clamp(2.4rem, 7.5vw, 3.4rem);
+      font-size: clamp(2.25rem, 7.2vw, 3.2rem);
       color: #8b3030;
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       text-shadow: 0 1px 10px rgba(255, 251, 245, 0.92);
       line-height: 1.15;
     }
 
     #coverPage .ampersand {
       color: #a68d43;
+    }
+
+    .cover-video-wrap {
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(166, 141, 67, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      background: rgba(246, 240, 227, 0.85);
+    }
+
+    .cover-video-wrap video {
+      display: block;
+      width: 100%;
+      max-height: 195px;
+      object-fit: cover;
     }
 
     .fadeOut {
@@ -651,19 +669,30 @@
       <img src="assets/wedding-background.jpg" alt="" class="bg-full-fit">
 
       <div style="max-width: 390px; text-shadow: 0 1px 12px rgba(255, 251, 245, 0.95);">
-        <p style="font-size: 11px; letter-spacing: 4px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 12px;">
+        <p style="font-size: 11px; letter-spacing: 4px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 10px;">
           The Wedding Of
         </p>
 
         <div class="card-divider">◆</div>
 
         <h1>
-          Dumali <span class="ampersand">&</span> Chanuth
+          Dumali <span class="ampersand">&amp;</span> Chanuth
         </h1>
 
-        <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; color: #3a322d; margin-bottom: 22px;">
+        <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; color: #3a322d; margin-bottom: 12px;">
           Thursday, 13<sup>th</sup> May 2027
         </p>
+
+        <div class="cover-video-wrap">
+          <video id="coverVideo"
+                 src="assets/wedding-video.mp4"
+                 playsinline
+                 webkit-playsinline
+                 muted
+                 loop
+                 preload="metadata"
+                 controls></video>
+        </div>
 
         <button type="button" id="openBtn" onclick="openInvitation()" style="
           padding: 12px 28px;
@@ -681,8 +710,8 @@
           ✉ Open Invitation
         </button>
 
-        <div id="guestBox" style="margin-top: 28px; display: none;">
-          <p style="font-size: 10px; letter-spacing: 3px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 6px;">Dear</p>
+        <div id="guestBox" style="margin-top: 18px; display: none;">
+          <p style="font-size: 10px; letter-spacing: 3px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 4px;">Dear</p>
           <p id="guestName" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; font-weight: 600; letter-spacing: 2px; color: #2f2a26; text-transform: uppercase;"></p>
         </div>
       </div>
@@ -704,16 +733,16 @@
       <div class="card-sub">You are invited to the wedding<br>of</div>
       <div class="card-divider">◆</div>
 
-      <h1 class="card-names">Dumali <span>&</span> Chanuth</h1>
+      <h1 class="card-names">Dumali <span>&amp;</span> Chanuth</h1>
 
       <div class="parents-row">
         <div>
           <div class="label">Daughter of</div>
-          <div class="name">Mr. & Mrs. [Bride Parents]</div>
+          <div class="name">Mr. &amp; Mrs. [Bride Parents]</div>
         </div>
         <div>
           <div class="label">Son of</div>
-          <div class="name">Mr. & Mrs. [Groom Parents]</div>
+          <div class="name">Mr. &amp; Mrs. [Groom Parents]</div>
         </div>
       </div>
 
@@ -846,7 +875,14 @@
     }
 
     function openInvitation() {
-      document.getElementById("welcomeScreen").classList.add("fadeOut");
+      const welcome = document.getElementById("welcomeScreen");
+      if (welcome) welcome.classList.add("fadeOut");
+
+      const vid = document.getElementById("coverVideo");
+      if (vid) {
+        vid.play().catch(() => {});
+      }
+
       const music = document.getElementById("bgMusic");
       const btn = document.getElementById("musicBtn");
       if (music && music.paused) {
