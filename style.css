@@ -7,7 +7,7 @@ html {
 /* -------------------------
    GLOBAL STYLES
 --------------------------*/
-- {
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -504,20 +504,23 @@ section h2 {
 
 .card-video-wrap {
   width: 100%;
-  max-width: 310px;
-  margin: 10px auto 12px;
-  border-radius: 16px;
+  max-width: 300px;
+  margin: 8px auto 12px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   overflow: hidden;
-  border: 1px solid rgba(166, 141, 67, 0.55);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-  background: rgba(255, 251, 245, 0.85);
+  -webkit-mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000 78%, transparent 100%);
 }
 
 .card-video-wrap video {
   display: block;
   width: 100%;
-  max-height: 210px;
-  object-fit: cover;
+  height: auto;
+  background: transparent;
+  mix-blend-mode: normal;
+  pointer-events: none;
 }
 
 /* -------------------------
