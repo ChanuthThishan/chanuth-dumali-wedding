@@ -523,22 +523,27 @@
   </section>
 
   <!-- RSVP Section -->
-  <section id="rsvpSection" style="padding:60px 20px;max-width:700px;margin:auto;position:relative;z-index:2;">
-    <h2 style="color:gold;margin-bottom:20px;">RSVP</h2>
+  <section id="rsvpSection" class="rsvp-section">
+  <img src="assets/wedding-background.jpg" alt="" class="bg-under">
+
+  <div class="rsvp-card">
+    <h2>RSVP</h2>
+    <div class="card-divider">◆</div>
+
     <form id="rsvpForm">
-      <input type="text" id="name" placeholder="Your Name" required style="width:100%;padding:15px;margin:10px 0;border-radius:10px;">
-      <select id="attendance" style="width:100%;padding:15px;margin:10px 0;border-radius:10px;">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <select id="attendance">
         <option value="accept">Accept with Pleasure</option>
         <option value="decline">Regretfully Decline</option>
       </select>
-      <input type="number" id="guestCount" placeholder="Number of Guests" value="1" min="1" style="width:100%;padding:15px;margin:10px 0;border-radius:10px;">
-      <textarea id="message" placeholder="Leave a Message" style="width:100%;padding:15px;margin:10px 0;border-radius:10px;"></textarea>
-      <button type="submit" style="padding:15px 30px;background:gold;border:none;border-radius:50px;font-weight:bold;">
-        Submit RSVP
-      </button>
+      <input type="number" id="guestCount" placeholder="Number of Guests" value="1" min="1">
+      <textarea id="message" placeholder="Leave a Message"></textarea>
+      <button type="submit">Submit RSVP</button>
     </form>
-    <div id="successMessage" style="margin-top:20px;color:gold;font-weight:bold;"></div>
-  </section>
+
+    <div id="successMessage"></div>
+  </div>
+</section>
 
   <footer id="details">
     <h2 style="color:gold;">Dumali ❤️ Chanuth</h2>
