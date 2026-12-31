@@ -112,6 +112,27 @@ body {
 }
 
 /* -------------------------
+   DIVIDER (◆)
+--------------------------*/
+.card-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 210px;
+  margin: 0 auto 14px;
+  color: #b59a4c;
+  font-size: 10px;
+}
+
+.card-divider::before,
+.card-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(166, 141, 67, 0.45);
+}
+
+/* -------------------------
    BUTTON
 --------------------------*/
 .btn {
