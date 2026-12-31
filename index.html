@@ -183,10 +183,10 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
       align-items: center;
       text-align: center;
-      padding: clamp(54px, 9dvh, 95px) 20px clamp(28px, 5dvh, 52px);
+      padding: clamp(64px, 12dvh, 110px) 20px clamp(56px, 10dvh, 92px);
       overflow: hidden;
       background: #f7f1e6;
       font-family: 'Montserrat', sans-serif;
@@ -212,36 +212,15 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 600;
-      font-size: clamp(2.3rem, 7.2vw, 3.3rem);
+      font-size: clamp(2.35rem, 7.5vw, 3.35rem);
       color: #8b3030;
-      margin: 0 0 8px;
+      margin: 0 0 12px;
       text-shadow: 0 1px 10px rgba(255, 251, 245, 0.92);
       line-height: 1.15;
     }
 
     #coverPage .ampersand {
       color: #a68d43;
-    }
-
-    /* Perahara animation on The Wedding Of cover */
-    .cover-perahara-wrap {
-      width: 100%;
-      max-width: 290px;
-      margin: 4px auto 14px;
-      background: transparent;
-      overflow: hidden;
-      -webkit-mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000 76%, transparent 100%);
-      mask-image: radial-gradient(ellipse 94% 92% at 50% 50%, #000 76%, transparent 100%);
-    }
-
-    .cover-perahara-wrap video {
-      display: block;
-      width: 100%;
-      max-height: 155px;
-      object-fit: contain;
-      background: transparent;
-      mix-blend-mode: multiply;
-      pointer-events: none;
     }
 
     .fadeOut {
@@ -673,7 +652,7 @@
       <img src="assets/wedding-background.jpg" alt="" class="bg-full-fit">
 
       <div style="max-width: 390px; text-shadow: 0 1px 12px rgba(255, 251, 245, 0.95);">
-        <p style="font-size: 11px; letter-spacing: 4px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 10px;">
+        <p style="font-size: 11px; letter-spacing: 4px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 12px;">
           The Wedding Of
         </p>
 
@@ -683,23 +662,9 @@
           Dumali <span class="ampersand">&amp;</span> Chanuth
         </h1>
 
-        <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; color: #3a322d; margin-bottom: 8px;">
+        <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; color: #3a322d; margin-bottom: 24px;">
           Thursday, 13<sup>th</sup> May 2027
         </p>
-
-        <div class="cover-perahara-wrap">
-          <video id="coverPeraharaVideo"
-                 autoplay
-                 muted
-                 loop
-                 playsinline
-                 webkit-playsinline
-                 preload="auto"
-                 poster="assets/couple-kandyan.png">
-            <source src="assets/wedding-video-alpha.mov" type='video/mp4; codecs="hvc1"'>
-            <source src="assets/wedding-video-alpha.webm" type="video/webm">
-          </video>
-        </div>
 
         <button type="button" id="openBtn" onclick="openInvitation()" style="
           padding: 12px 28px;
@@ -717,7 +682,7 @@
           ✉ Open Invitation
         </button>
 
-        <div id="guestBox" style="margin-top: 16px; display: none;">
+        <div id="guestBox" style="margin-top: 22px; display: none;">
           <p style="font-size: 10px; letter-spacing: 3px; color: #9e8a4f; text-transform: uppercase; margin-bottom: 4px;">Dear</p>
           <p id="guestName" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; font-weight: 600; letter-spacing: 2px; color: #2f2a26; text-transform: uppercase;"></p>
         </div>
@@ -859,17 +824,6 @@
       }
     }
 
-    function playCoverPerahara() {
-      const vid = document.getElementById("coverPeraharaVideo");
-      if (!vid) return;
-      vid.muted = true;
-      vid.playsInline = true;
-      const p = vid.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {});
-      }
-    }
-
     let isEnvelopeOpening = false;
     function openEnvelope() {
       const env = document.getElementById("envelopeScreen");
@@ -886,9 +840,6 @@
           if (btn) btn.textContent = "🔊";
         }).catch(() => {});
       }
-
-      playCoverPerahara();
-      setTimeout(playCoverPerahara, 300);
 
       setTimeout(() => {
         env.style.display = "none";
@@ -913,10 +864,6 @@
         }).catch(() => {});
       }
     }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      playCoverPerahara();
-    });
   </script>
 
   <script type="module" src="firebase.js"></script>
