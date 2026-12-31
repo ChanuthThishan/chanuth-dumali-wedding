@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dumali &amp; Chanuth Wedding Invitation</title>
+  <title>Dumali & Chanuth Wedding Invitation</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <meta property="og:title" content="Chanuth &amp; Dumali Wedding Invitation">
+  <meta property="og:title" content="Chanuth & Dumali Wedding Invitation">
   <meta property="og:description" content="Together with our families, we invite you to celebrate our wedding on 13 May 2027 at Deandra Hotel, Piliyandala.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chanuththishan.github.io/chanuth-dumali-wedding/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Chanuth &amp; Dumali Wedding Invitation">
+  <meta name="twitter:title" content="Chanuth & Dumali Wedding Invitation">
   <meta name="twitter:description" content="Join us in celebrating our special day.">
 
   <style>
@@ -29,9 +29,13 @@
     }
 
     body {
-      font-family: Georgia, serif;
-      background: #000;
-      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f7f1e6;
+      background-image: url('assets/wedding-background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #2f2a26;
       text-align: center;
       max-width: 100%;
       overflow-x: hidden;
@@ -133,12 +137,12 @@
       position: relative;
       z-index: 2;
       min-height: 100dvh;
-      padding: 28px 16px 96px;
+      padding: 28px 16px 48px;
       display: flex;
       justify-content: center;
       align-items: center;
       overflow: hidden;
-      background-color: #f7f1e6;
+      background: transparent;
     }
 
     .invite-hero .bg-under {
@@ -157,7 +161,7 @@
       z-index: 2;
       width: 100%;
       max-width: 390px;
-      padding: 36px 22px 18px;
+      padding: 36px 22px 22px;
       border-radius: 26px;
       background: rgba(246, 240, 227, 0.92);
       border: 1px solid rgba(166, 141, 67, 0.55);
@@ -200,7 +204,7 @@
       align-items: center;
       gap: 10px;
       max-width: 210px;
-      margin: 16px auto 12px;
+      margin: 14px auto 12px;
       color: #b59a4c;
       font-size: 10px;
     }
@@ -305,11 +309,118 @@
       transform: translateY(-2px);
     }
 
+    /* --- FAMILY NOTE BOX OVER BG --- */
     .section {
       position: relative;
       z-index: 2;
-      padding: 60px 20px;
-      background: #111;
+      padding: 36px 16px;
+      background: transparent;
+    }
+
+    .note-card {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      padding: 26px 20px;
+      border-radius: 24px;
+      background: rgba(246, 240, 227, 0.92);
+      border: 1px solid rgba(166, 141, 67, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+      color: #2f2a26;
+    }
+
+    .note-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      color: #7d2929;
+      margin-bottom: 8px;
+    }
+
+    /* --- RSVP SECTION OVER BG --- */
+    .rsvp-section {
+      position: relative;
+      z-index: 2;
+      padding: 44px 16px 96px;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .rsvp-section .bg-under {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .rsvp-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      padding: 32px 20px 26px;
+      border-radius: 26px;
+      background: rgba(246, 240, 227, 0.94);
+      border: 1px solid rgba(166, 141, 67, 0.55);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(2px);
+      color: #2f2a26;
+    }
+
+    .rsvp-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: #7d2929;
+      margin-bottom: 8px;
+    }
+
+    .rsvp-card input,
+    .rsvp-card select,
+    .rsvp-card textarea {
+      width: 100%;
+      padding: 13px 14px;
+      margin: 8px 0;
+      border-radius: 12px;
+      border: 1px solid rgba(166, 141, 67, 0.65);
+      background: rgba(255, 251, 245, 0.95);
+      color: #2f2a26;
+      font-family: 'Montserrat', sans-serif;
+      outline: none;
+    }
+
+    .rsvp-card input::placeholder,
+    .rsvp-card textarea::placeholder {
+      color: #7d736a;
+    }
+
+    .rsvp-card button[type="submit"] {
+      width: 100%;
+      margin-top: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1.5px solid #8b3030;
+      background: #8b3030;
+      color: #fffbf5;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .rsvp-card button[type="submit"]:hover {
+      background: #5c2020;
+    }
+
+    .rsvp-card #successMessage {
+      margin-top: 16px;
+      color: #5c2020;
+      font-weight: 600;
     }
 
     .countdown {
@@ -324,27 +435,13 @@
       font-size: 13px;
     }
 
-    input, select, textarea {
-      background: #1a1a1a;
-      color: white;
-      border: 1px solid gold;
-    }
-
-    button[type="submit"] {
-      cursor: pointer;
-      transition: .3s;
-    }
-
-    button[type="submit"]:hover {
-      box-shadow: 0 0 20px gold;
-      transform: scale(1.05);
-    }
-
     footer {
       position: relative;
       z-index: 2;
-      padding: 30px 20px 96px;
-      border-top: 1px solid #333;
+      padding: 28px 16px 96px;
+      background: rgba(246, 240, 227, 0.92);
+      border-top: 1px solid rgba(166, 141, 67, 0.45);
+      color: #5c2020;
     }
 
     .bottom-dock {
@@ -431,10 +528,10 @@
           The Wedding Of
         </p>
 
-         <div class="card-divider">◆</div>
+        <div class="card-divider">◆</div>
 
         <h1>
-          Dumali <span class="ampersand">&amp;</span> Chanuth
+          Dumali <span class="ampersand">&</span> Chanuth
         </h1>
 
         <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; color: #3a322d; margin-bottom: 22px;">
@@ -480,16 +577,16 @@
       <div class="card-sub">You are invited to the wedding<br>of</div>
       <div class="card-divider">◆</div>
 
-      <h1 class="card-names">Dumali <span>&amp;</span> Chanuth</h1>
+      <h1 class="card-names">Dumali <span>&</span> Chanuth</h1>
 
       <div class="parents-row">
         <div>
           <div class="label">Daughter of</div>
-          <div class="name">Mr. &amp; Mrs. [Bride Parents]</div>
+          <div class="name">Mr. & Mrs. [Bride Parents]</div>
         </div>
         <div>
           <div class="label">Son of</div>
-          <div class="name">Mr. &amp; Mrs. [Groom Parents]</div>
+          <div class="name">Mr. & Mrs. [Groom Parents]</div>
         </div>
       </div>
 
@@ -518,36 +615,40 @@
 
   <!-- Family Note -->
   <section class="section" id="couple">
-    <h2 style="color:gold;">Together with their families</h2>
-    <p>request the pleasure of your company at the celebration of their marriage.</p>
+    <div class="note-card">
+      <h2>Together with their families</h2>
+      <p style="font-size: 13px; line-height: 1.7; color: #4a423c;">
+        request the pleasure of your company at the celebration of their marriage.
+      </p>
+    </div>
   </section>
 
   <!-- RSVP Section -->
   <section id="rsvpSection" class="rsvp-section">
-  <img src="assets/wedding-background.jpg" alt="" class="bg-under">
+    <img src="assets/wedding-background.jpg" alt="" class="bg-under">
 
-  <div class="rsvp-card">
-    <h2>RSVP</h2>
-    <div class="card-divider">◆</div>
+    <div class="rsvp-card">
+      <h2>RSVP</h2>
+      <div class="card-divider">◆</div>
 
-    <form id="rsvpForm">
-      <input type="text" id="name" placeholder="Your Name" required>
-      <select id="attendance">
-        <option value="accept">Accept with Pleasure</option>
-        <option value="decline">Regretfully Decline</option>
-      </select>
-      <input type="number" id="guestCount" placeholder="Number of Guests" value="1" min="1">
-      <textarea id="message" placeholder="Leave a Message"></textarea>
-      <button type="submit">Submit RSVP</button>
-    </form>
+      <form id="rsvpForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <select id="attendance">
+          <option value="accept">Accept with Pleasure</option>
+          <option value="decline">Regretfully Decline</option>
+        </select>
+        <input type="number" id="guestCount" placeholder="Number of Guests" value="1" min="1">
+        <textarea id="message" placeholder="Leave a Message"></textarea>
+        <button type="submit">Submit RSVP</button>
+      </form>
 
-    <div id="successMessage"></div>
-  </div>
-</section>
+      <div id="successMessage"></div>
+    </div>
+  </section>
 
   <footer id="details">
-    <h2 style="color:gold;">Dumali ❤️ Chanuth</h2>
-    <p>We look forward to celebrating with you</p>
+    <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px;">Dumali ❤️ Chanuth</h2>
+    <p style="font-size: 13px; margin-top: 4px;">We look forward to celebrating with you</p>
   </footer>
 
   <nav class="bottom-dock" aria-label="Quick navigation">
