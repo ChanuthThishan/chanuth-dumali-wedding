@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="Join us in celebrating our special day.">
 
   <style>
-    * {
+- {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -224,8 +224,7 @@
     }
 
     .fadeOut {
-      animation: fadeOut 0.8s forwards;
-      pointer-events: none;
+      animation: fadeOut 1s forwards;
     }
 
     @keyframes fadeOut {
@@ -399,26 +398,22 @@
       margin-bottom: 8px;
     }
 
-    /* Animation-like blended video integration */
     .card-video-wrap {
       width: 100%;
-      max-width: 300px;
-      margin: 6px auto 10px;
-      background: transparent;
-      border: none;
-      box-shadow: none;
+      max-width: 310px;
+      margin: 10px auto 12px;
+      border-radius: 16px;
       overflow: hidden;
-      -webkit-mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 68%, transparent 100%);
-      mask-image: radial-gradient(ellipse 88% 86% at 50% 50%, #000 68%, transparent 100%);
+      border: 1px solid rgba(166, 141, 67, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      background: rgba(255, 251, 245, 0.85);
     }
 
     .card-video-wrap video {
       display: block;
       width: 100%;
-      height: auto;
-      background: transparent;
-      mix-blend-mode: multiply;
-      pointer-events: none;
+      max-height: 210px;
+      object-fit: cover;
     }
 
     .card-couple-img {
@@ -756,7 +751,8 @@
                loop
                playsinline
                webkit-playsinline
-               preload="auto"></video>
+               preload="auto"
+               controls></video>
       </div>
 
       <p style="font-size: 11px; color: #5c534c; line-height: 1.6;">
@@ -884,7 +880,6 @@
       if (!vid) return;
       vid.muted = true;
       vid.playsInline = true;
-      vid.load();
       const p = vid.play();
       if (p && typeof p.catch === "function") {
         p.catch(() => {});
@@ -897,11 +892,11 @@
         welcome.classList.add("fadeOut");
         setTimeout(() => {
           welcome.style.display = "none";
-        }, 820);
+        }, 950);
       }
 
       playInviteVideo();
-      setTimeout(playInviteVideo, 400);
+      setTimeout(playInviteVideo, 350);
 
       const music = document.getElementById("bgMusic");
       const btn = document.getElementById("musicBtn");
