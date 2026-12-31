@@ -182,24 +182,6 @@ body {
   overflow: hidden;
 }
 
-.cover-video-wrap {
-  width: 100%;
-  max-width: 310px;
-  margin: 0 auto 16px;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(166, 141, 67, 0.55);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-  background: rgba(246, 240, 227, 0.85);
-}
-
-.cover-video-wrap video {
-  display: block;
-  width: 100%;
-  max-height: 195px;
-  object-fit: cover;
-}
-
 .overlay {
   position: relative;
   z-index: 2;
@@ -518,6 +500,24 @@ section h2 {
   backdrop-filter: blur(2px);
   text-align: center;
   color: #2f2a26;
+}
+
+.card-video-wrap {
+  width: 100%;
+  max-width: 310px;
+  margin: 10px auto 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(166, 141, 67, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  background: rgba(255, 251, 245, 0.85);
+}
+
+.card-video-wrap video {
+  display: block;
+  width: 100%;
+  max-height: 210px;
+  object-fit: cover;
 }
 
 /* -------------------------
